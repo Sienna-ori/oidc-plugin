@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/navidrome/navidrome/refs/heads/master/plugins/manifest-schema.json",
   "name": "OIDC Login",
   "author": "Navidrome Team",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "Sign in to Navidrome with OpenID Connect identity providers (Keycloak, Authentik, Dex, Google...)",
   "website": "https://github.com/navidrome/oidc-plugin",
   "config": {
@@ -56,7 +56,12 @@
                 "default": "preferred_username"
               }
             },
-            "required": ["id", "label", "issuer", "clientId"]
+            "required": [
+              "id",
+              "label",
+              "issuer",
+              "clientId"
+            ]
           }
         }
       }
@@ -75,23 +80,47 @@
                 {
                   "type": "HorizontalLayout",
                   "elements": [
-                    { "type": "Control", "scope": "#/properties/id" },
-                    { "type": "Control", "scope": "#/properties/label" }
-                  ]
-                },
-                { "type": "Control", "scope": "#/properties/issuer" },
-                {
-                  "type": "HorizontalLayout",
-                  "elements": [
-                    { "type": "Control", "scope": "#/properties/clientId" },
-                    { "type": "Control", "scope": "#/properties/clientSecret", "options": { "format": "password" } }
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/id"
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/label"
+                    }
                   ]
                 },
                 {
+                  "type": "Control",
+                  "scope": "#/properties/issuer"
+                },
+                {
                   "type": "HorizontalLayout",
                   "elements": [
-                    { "type": "Control", "scope": "#/properties/scopes" },
-                    { "type": "Control", "scope": "#/properties/usernameClaim" }
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/clientId"
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/clientSecret",
+                      "options": {
+                        "format": "password"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "HorizontalLayout",
+                  "elements": [
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/scopes"
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/usernameClaim"
+                    }
                   ]
                 }
               ]
@@ -110,7 +139,9 @@
     },
     "http": {
       "reason": "Call the configured identity providers (discovery, token and JWKS endpoints), which may run on the local network",
-      "requiredHosts": ["*"]
+      "requiredHosts": [
+        "*"
+      ]
     },
     "cache": {
       "reason": "Cache discovery documents and signing keys"
