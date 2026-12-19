@@ -1,5 +1,7 @@
 # OIDC Login Plugin for Navidrome
 
+> **Maintainer wanted:** this plugin works, but I don't have time to maintain it. Want to take it over? [Open an issue](https://github.com/navidrome/oidc-plugin/issues/new).
+
 [![Build](https://github.com/navidrome/oidc-plugin/actions/workflows/build.yml/badge.svg)](https://github.com/navidrome/oidc-plugin/actions/workflows/build.yml)
 [![Latest](https://img.shields.io/github/v/release/navidrome/oidc-plugin)](https://github.com/navidrome/oidc-plugin/releases/latest/download/oidc-login.ndp)
 
